@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
@@ -37,7 +38,8 @@ import com.example.businesscard.R
 @Composable
 fun BusinessCardUI() {
     val configuration = LocalConfiguration.current
-    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val isLandscape =
+        configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     Surface(
         modifier = Modifier.fillMaxSize(),
@@ -49,7 +51,22 @@ fun BusinessCardUI() {
                 .safeDrawingPadding()
                 .padding(dimensionResource(R.dimen.padding_standard))
         ) {
-            if (isLandscape) {
+            if (!isLandscape) {
+                Column(
+                    modifier = Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Spacer(modifier = Modifier.weight(1f))
+                    MainHeader()
+                    Spacer(modifier = Modifier.weight(1f))
+                    ContactSection(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .wrapContentWidth(Alignment.CenterHorizontally)
+                    )
+                }
+            }
+            else {
                 Row(
                     modifier = Modifier.fillMaxSize(),
                     verticalAlignment = Alignment.CenterVertically,
@@ -58,20 +75,12 @@ fun BusinessCardUI() {
                     MainHeader()
                     ContactSection()
                 }
-            } else {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ) {
-                    MainHeader()
-                    Spacer(modifier = Modifier.height(dimensionResource(R.dimen.spacer_medium)))
-                    ContactSection()
-                }
             }
         }
     }
 }
+
+
 
 @Composable
 fun MainHeader() {
@@ -106,11 +115,14 @@ fun MainHeader() {
 
 
 @Composable
-fun ContactSection() {
+fun ContactSection(
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier = Modifier.width(IntrinsicSize.Max),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-
+        modifier = modifier.width(IntrinsicSize.Max),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(R.dimen.spacer_small)
+        )
     ) {
         ContactRow(iconId = R.drawable.ic_phone, textId = R.string.phone_label)
         ContactRow(iconId = R.drawable.ic_email, textId = R.string.email_label)
@@ -118,12 +130,12 @@ fun ContactSection() {
     }
 }
 
+
 @Composable
 fun ContactRow(iconId: Int, textId: Int) {
     Row(
         modifier = Modifier
-            .padding(vertical = 6.dp)
-            .fillMaxWidth(0.8f),
+            .padding(vertical = dimensionResource(R.dimen.padding_small)),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -132,14 +144,19 @@ fun ContactRow(iconId: Int, textId: Int) {
             modifier = Modifier.size(dimensionResource(R.dimen.icon_size)),
             tint = colorResource(R.color.icon_tint)
         )
-        Spacer(modifier = Modifier.width(20.dp))
+
+        Spacer(modifier = Modifier.width(dimensionResource(R.dimen.spacer_medium)))
+
         Text(
             text = stringResource(textId),
             fontSize = dimensionResource(R.dimen.font_contact).value.sp,
-            color = colorResource(R.color.secondary_text)
+            color = colorResource(R.color.secondary_text),
+            maxLines = 1,
+            softWrap = false
         )
     }
 }
+
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
