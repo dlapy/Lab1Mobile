@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">Business Card</string>
+    <string name="full_name">Vsevolod Zavarzin</string>
+    <string name="group_name">Student of group Б23–191–2</string>
+    <string name="phone_label">+7 (919) 919 99 99</string>
+    <string name="email_label">vsevolodzavarzin1441@mail.ru</string>
+    <string name="telegram_label">\@vszv</string>
+</resources>
